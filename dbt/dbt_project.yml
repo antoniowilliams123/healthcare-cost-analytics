@@ -1,0 +1,24 @@
+name: healthcare_cost_analytics
+version: "1.0.0"
+config-version: 2
+
+profile: healthcare_cost_analytics
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Data years present in the CMS Part D Spending by Drug extract.
+  spend_years: [2020, 2021, 2022, 2023, 2024]
+  # Path to the raw extract, relative to the directory dbt is invoked from
+  # (the repo root). Sample mode overrides via the DRUG_SPEND_CSV env var.
+
+models:
+  healthcare_cost_analytics:
+    staging:
+      +materialized: table
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts

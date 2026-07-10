@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_drug_spending
+    description: >
+      CMS Medicare Part D Spending by Drug, unpivoted from the wide API extract
+      (year metrics as columns) into one row per drug per data year. Drug-level
+      "Overall" manufacturer rollup only, so spend is never double counted
+      across manufacturer rows.
+    columns:
+      - name: drug_year_key
+        description: Surrogate key — brand | generic | year.
+        tests:
+          - not_null
+          - unique
+      - name: drug
+        description: Display name, "Brand (Generic)".
+        tests:
+          - not_null
+      - name: brand_name
+        tests:
+          - not_null
+      - name: generic_name
+        tests:
+          - not_null
+      - name: year
+        description: Data year (calendar year of the claims).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2020, 2021, 2022, 2023, 2024]
+                quote: false
+      - name: total_spending
+        description: Total Part D gross drug spend for the drug-year, USD.
+        tests:
+          - not_null
+      - name: total_claims
+        description: Total Part D claim count (fills) for the drug-year.
+      - name: total_benes
+        description: Distinct beneficiaries with at least one fill.
+      - name: avg_spend_per_claim
+        description: Average gross spend per claim (CMS-computed).
+      - name: avg_spend_per_bene
+        description: Average gross spend per beneficiary (CMS-computed).

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  sample-mode:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Everything below is offline: models + analysis run on the committed
+      # 200-row sample, never against the CMS API.
+      - name: Run tests (transform units + sample-mode e2e)
+        run: make test
+
+      - name: Build models and analysis in sample mode
+        run: make sample

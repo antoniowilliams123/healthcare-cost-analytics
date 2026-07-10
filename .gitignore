@@ -1,0 +1,24 @@
+# raw data is re-downloadable from the CMS API (see pipeline/ingest.py)
+data/raw/
+
+# warehouses & build artifacts
+*.duckdb
+*.duckdb.wal
+build/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# dbt user cookie
+dbt/.user.yml

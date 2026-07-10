@@ -1,0 +1,22 @@
+[project]
+name = "healthcare-cost-analytics"
+version = "1.0.0"
+description = "End-to-end Medicare Part D drug-spend cost-driver pipeline: CMS API ingest, DuckDB + dbt warehouse, price-vs-utilization decomposition, QBR-style findings."
+authors = [{ name = "Tony Williams" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "duckdb>=1.0",
+    "dbt-duckdb>=1.8",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

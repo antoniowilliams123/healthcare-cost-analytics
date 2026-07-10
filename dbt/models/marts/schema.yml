@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: drug_spend_yoy
+    description: >
+      Year-over-year growth per drug — spend, claims, beneficiaries, unit cost
+      (avg spend per claim), and per-beneficiary spend. Growth columns are null
+      in a drug's first observed year.
+    columns:
+      - name: drug_year_key
+        tests:
+          - not_null
+          - unique
+      - name: year
+        tests:
+          - not_null
+
+  - name: unit_cost_vs_utilization
+    description: >
+      Exact decomposition of each drug's YoY spend change into price effect,
+      utilization effect, and cross effect
+      (price_effect + utilization_effect + cross_effect = spend_change).
+    columns:
+      - name: drug_year_key
+        tests:
+          - not_null
+          - unique
+      - name: price_effect
+        tests:
+          - not_null
+      - name: utilization_effect
+        tests:
+          - not_null
+      - name: cross_effect
+        tests:
+          - not_null
+
+  - name: top_movers
+    description: >
+      Largest absolute spend increases in the latest data year, with the
+      price-vs-utilization decomposition and a growth-driver classification.
+    columns:
+      - name: drug_year_key
+        tests:
+          - not_null
+          - unique
+      - name: spend_increase_rank
+        tests:
+          - not_null
+      - name: growth_driver
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['price-driven', 'utilization-driven', 'mixed']
